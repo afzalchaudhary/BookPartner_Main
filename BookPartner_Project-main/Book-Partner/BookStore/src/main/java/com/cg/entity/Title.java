@@ -2,14 +2,9 @@ package com.cg.entity;
 
 import java.time.LocalDateTime;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Min;
@@ -22,11 +17,7 @@ import jakarta.validation.constraints.Size;
  * Owned by: Pranali
  *
  * Relationships:
- *   - @ManyToOne Publisher  (many titles belong to one publisher)
  *   - One title has many RoySched rows (mapped on RoySched side)
- *
- * NOTE: Publisher is owned by afzal. The stub Publisher.java in this
- * project will be replaced by afzal's real entity after his PR merges.
  */
 @Entity
 @Table(name = "titles")
@@ -54,23 +45,6 @@ public class Title {
     @Column(name = "type", columnDefinition = "CHAR(12)")
     @Size(max = 12, message = "Type must be at most 12 characters")
     private String type;
-
-    /*
-     * FK to publishers table.
-     * fetch = LAZY means Spring will NOT load the publisher unless you ask for it.
-     * This avoids slow joins on every title fetch.
-     *
-     * insertable = false / updatable = false are NOT set here,
-     * because we want to be able to set the publisher when creating a title.
-     *
-     * To link a publisher when creating a title via REST, send the publisher URI:
-     *   POST /api/titles
-     *   Body: { ..., "publisher": "http://localhost:8080/api/publishers/1389" }
-     */
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "pub_id")
-    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
-    private Publisher publisher;
 
     @Column(name = "price")
     @DecimalMin(value = "0.0", message = "Price cannot be negative")
@@ -110,10 +84,6 @@ public class Title {
         return type;
     }
 
-    public Publisher getPublisher() {
-        return publisher;
-    }
-
     public Double getPrice() {
         return price;
     }
@@ -138,10 +108,6 @@ public class Title {
         return pubdate;
     }
 
-    public String getPubId() {
-        return publisher != null ? publisher.getPubId() : null;
-    }
-
     // ── Setters ──────────────────────────────────────────────────
 
     public void setTitleId(String titleId) {
@@ -154,10 +120,6 @@ public class Title {
 
     public void setType(String type) {
         this.type = type;
-    }
-
-    public void setPublisher(Publisher publisher) {
-        this.publisher = publisher;
     }
 
     public void setPrice(Double price) {
