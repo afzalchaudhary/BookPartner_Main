@@ -77,7 +77,7 @@ public class Publisher {
     }
     @Override
     public String toString() {
-        return "PublisherEntity{" +
+        return "Publisher{" +
                 "pubId='" + pubId + '\'' +
                 ", pubName='" + pubName + '\'' +
                 ", city='" + city + '\'' +
