@@ -1,5 +1,10 @@
+
 package com.cg.repository;
 
-public class PublisherRepository {
+import com.cg.entity.PublisherEntity;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface PublisherRepository
+        extends JpaRepository<PublisherEntity, String> {
 
 }
