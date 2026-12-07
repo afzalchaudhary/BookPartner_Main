@@ -1,325 +1,190 @@
-// Defines the package in which the Author class belongs
+// Defines the entity package
 package com.cg.entity;
 
-// Imports JPA annotations required for database mapping
+// Imports JPA annotations
 import jakarta.persistence.*;
 
-// Marks this Java class as a JPA entity
-// Hibernate will map this class to a database table
+// Registers this class as a JPA entity
 @Entity
 
-// Specifies the actual table name in the MySQL database
+// Maps the entity to the authors table
 @Table(name = "authors")
-
-// Declares a public class named Author
 public class Author {
 
-    // Marks auId as the primary key of the entity
+    // Defines the primary key
     @Id
 
-    // Maps auId to the au_id column in the authors table
-    // length = 11 specifies the maximum column length
-    // nullable = false means the column cannot contain NULL
-    @Column(name = "au_id", length = 11, nullable = false)
-
-    // Stores the unique ID of an author
-    // String is used because the ID contains numbers and hyphens
+    // Maps the author ID with a fixed length of 11
+    @Column(name = "au_id", length = 11,
+            nullable = false, columnDefinition = "CHAR(11)")
     private String auId;
 
-
-    // Maps auLname to the au_lname column
-    // Maximum length is 40 characters
-    // Author's last name cannot be NULL
-    @Column(name = "au_lname", length = 40, nullable = false)
-
-    // Stores the author's last name
+    // Maps the last name with a maximum length of 60
+    @Column(name = "au_lname", length = 60, nullable = false)
     private String auLname;
 
-
-    // Maps auFname to the au_fname column
-    // Maximum length is 20 characters
-    // Author's first name cannot be NULL
-    @Column(name = "au_fname", length = 20, nullable = false)
-
-    // Stores the author's first name
+    // Maps the first name with a maximum length of 60
+    @Column(name = "au_fname", length = 60, nullable = false)
     private String auFname;
 
+    // Maps the optional phone number with a maximum length of 25
+    @Column(name = "phone", length = 25)
+    private String phone;
 
-    // Maps phone to the phone column
-    // Maximum length is 12 characters
-    // Phone number cannot be NULL
-    @Column(name = "phone", length = 12, nullable = false)
-
-    // Stores the author's phone number
-    // String is used because phone numbers may contain spaces
-    // UNKNOWN is the initial Java-side default value
-    private String phone = "UNKNOWN";
-
-
-    // Maps address to the address column
-    // Maximum length is 40 characters
-    // This column can contain NULL
-    @Column(name = "address", length = 40)
-
-    // Stores the author's residential address
+    // Maps the optional address with a maximum length of 100
+    @Column(name = "address", length = 100)
     private String address;
 
-
-    // Maps city to the city column
-    // Maximum length is 20 characters
-    @Column(name = "city", length = 20)
-
-    // Stores the city where the author lives
+    // Maps the optional city with a maximum length of 50
+    @Column(name = "city", length = 50)
     private String city;
 
-
-    // Maps state to the state column
-    // Maximum length is 2 characters
-    @Column(name = "state", length = 2)
-
-    // Stores the author's state abbreviation
+    // Maps the optional state with a maximum length of 20
+    @Column(name = "state", length = 20)
     private String state;
 
-
-    // Maps zip to the zip column
-    // Maximum length is 5 characters
-    @Column(name = "zip", length = 5)
-
-    // Stores the author's postal code
-    // String preserves leading zeros in postal codes
+    // Maps the ZIP column with a database length of 15
+    // The database CHECK constraint requires exactly five digits
+    @Column(name = "zip", length = 15)
     private String zip;
 
-
-    // Maps contract to the contract column
-    // Contract cannot contain NULL
+    // Maps the mandatory integer contract value
     @Column(name = "contract", nullable = false)
-
-    // Stores the author's contract status
-    // 1 represents an active contract
-    // 0 represents no active contract
     private Integer contract;
 
-
-    // ---------------- CONSTRUCTORS ----------------
-
-
-    // Default or no-argument constructor
-    // Required by JPA to create entity objects
+    // Default constructor required by JPA
     public Author() {
+    }
 
-        // Hibernate can initialize the fields after object creation
-
-    } // End of default constructor
-
-
-    // Parameterized constructor
-    // Used to initialize all author details during object creation
+    // Parameterized constructor for initializing author details
     public Author(
-
-            String auId,       // Unique author ID
-            String auLname,    // Author's last name
-            String auFname,    // Author's first name
-            String phone,      // Author's phone number
-            String address,    // Author's address
-            String city,       // Author's city
-            String state,      // Author's state
-            String zip,        // Author's postal code
-            Integer contract   // Author's contract status
-
+            String auId,       // Author ID
+            String auLname,    // Last name
+            String auFname,    // First name
+            String phone,      // Phone number
+            String address,    // Address
+            String city,       // City
+            String state,      // State
+            String zip,        // ZIP code
+            Integer contract   // Contract value
     ) {
 
-        // Assigns the received author ID to the instance variable
+        // Initializes the author ID
         this.auId = auId;
 
-        // Assigns the received last name to the instance variable
+        // Initializes the last name
         this.auLname = auLname;
 
-        // Assigns the received first name to the instance variable
+        // Initializes the first name
         this.auFname = auFname;
 
-        // Assigns the received phone number to the instance variable
+        // Initializes the phone number
         this.phone = phone;
 
-        // Assigns the received address to the instance variable
+        // Initializes the address
         this.address = address;
 
-        // Assigns the received city to the instance variable
+        // Initializes the city
         this.city = city;
 
-        // Assigns the received state to the instance variable
+        // Initializes the state
         this.state = state;
 
-        // Assigns the received postal code to the instance variable
+        // Initializes the ZIP code
         this.zip = zip;
 
-        // Assigns the received contract status to the instance variable
+        // Initializes the contract value
         this.contract = contract;
+    }
 
-    } // End of parameterized constructor
-
-
-    // ---------------- GETTERS AND SETTERS ----------------
-
-
-    // Getter method used to retrieve the author's ID
+    // Returns the author ID
     public String getAuId() {
-
-        // Returns the current author ID
         return auId;
+    }
 
-    } // End of getAuId method
-
-
-    // Setter method used to assign the author's ID
+    // Sets the author ID
     public void setAuId(String auId) {
-
-        // Updates the instance variable with the received value
         this.auId = auId;
+    }
 
-    } // End of setAuId method
-
-
-    // Getter method used to retrieve the author's last name
+    // Returns the last name
     public String getAuLname() {
-
-        // Returns the current last name
         return auLname;
+    }
 
-    } // End of getAuLname method
-
-
-    // Setter method used to update the author's last name
+    // Sets the last name
     public void setAuLname(String auLname) {
-
-        // Assigns the new last name to the instance variable
         this.auLname = auLname;
+    }
 
-    } // End of setAuLname method
-
-
-    // Getter method used to retrieve the author's first name
+    // Returns the first name
     public String getAuFname() {
-
-        // Returns the current first name
         return auFname;
+    }
 
-    } // End of getAuFname method
-
-
-    // Setter method used to update the author's first name
+    // Sets the first name
     public void setAuFname(String auFname) {
-
-        // Assigns the new first name to the instance variable
         this.auFname = auFname;
+    }
 
-    } // End of setAuFname method
-
-
-    // Getter method used to retrieve the author's phone number
+    // Returns the phone number
     public String getPhone() {
-
-        // Returns the current phone number
         return phone;
+    }
 
-    } // End of getPhone method
-
-
-    // Setter method used to update the author's phone number
+    // Sets the phone number
     public void setPhone(String phone) {
-
-        // Assigns the new phone number to the instance variable
         this.phone = phone;
+    }
 
-    } // End of setPhone method
-
-
-    // Getter method used to retrieve the author's address
+    // Returns the address
     public String getAddress() {
-
-        // Returns the current address
         return address;
+    }
 
-    } // End of getAddress method
-
-
-    // Setter method used to update the author's address
+    // Sets the address
     public void setAddress(String address) {
-
-        // Assigns the new address to the instance variable
         this.address = address;
+    }
 
-    } // End of setAddress method
-
-
-    // Getter method used to retrieve the author's city
+    // Returns the city
     public String getCity() {
-
-        // Returns the current city
         return city;
+    }
 
-    } // End of getCity method
-
-
-    // Setter method used to update the author's city
+    // Sets the city
     public void setCity(String city) {
-
-        // Assigns the new city to the instance variable
         this.city = city;
+    }
 
-    } // End of setCity method
-
-
-    // Getter method used to retrieve the author's state
+    // Returns the state
     public String getState() {
-
-        // Returns the current state
         return state;
+    }
 
-    } // End of getState method
-
-
-    // Setter method used to update the author's state
+    // Sets the state
     public void setState(String state) {
-
-        // Assigns the new state to the instance variable
         this.state = state;
+    }
 
-    } // End of setState method
-
-
-    // Getter method used to retrieve the author's postal code
+    // Returns the ZIP code
     public String getZip() {
-
-        // Returns the current postal code
         return zip;
+    }
 
-    } // End of getZip method
-
-
-    // Setter method used to update the author's postal code
+    // Sets the ZIP code
     public void setZip(String zip) {
-
-        // Assigns the new postal code to the instance variable
         this.zip = zip;
+    }
 
-    } // End of setZip method
-
-
-    // Getter method used to retrieve the author's contract status
+    // Returns the contract value
     public Integer getContract() {
-
-        // Returns the current contract status
         return contract;
+    }
 
-    } // End of getContract method
-
-
-    // Setter method used to update the author's contract status
+    // Sets the contract value
     public void setContract(Integer contract) {
-
-        // Assigns the new contract status to the instance variable
         this.contract = contract;
-
-    } // End of setContract method
+    }
 
 } // End of Author class
