@@ -41,13 +41,13 @@ public class StoreRestConfig implements RepositoryRestConfigurer {
                 .withCollectionExposure((metadata, httpMethods) ->
                         httpMethods.disable(HttpMethod.DELETE, HttpMethod.PATCH));
 
-        // Restrict DELETE and PATCH on discounts
+        // Keep discounts completely read-only (GET only)
         config.getExposureConfiguration()
                 .forDomainType(discounts.class)
                 .withItemExposure((metadata, httpMethods) ->
-                        httpMethods.disable(HttpMethod.DELETE, HttpMethod.PATCH))
+                        httpMethods.disable(HttpMethod.POST, HttpMethod.PUT, HttpMethod.PATCH, HttpMethod.DELETE))
                 .withCollectionExposure((metadata, httpMethods) ->
-                        httpMethods.disable(HttpMethod.DELETE, HttpMethod.PATCH));
+                        httpMethods.disable(HttpMethod.POST, HttpMethod.PUT, HttpMethod.PATCH, HttpMethod.DELETE));
     }
 
     @Override
