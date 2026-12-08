@@ -19,7 +19,7 @@ public class StoreValidator implements Validator {
         stores store = (stores) target;
 
         ValidationUtils.rejectIfEmptyOrWhitespace(errors, "stor_id", "stor_id.empty", "Store ID is required.");
-        if (store.getStor_id() != null && !store.getStor_id().matches("^[0-9A-Za-z]{4}$")) {
+        if (store.getStorId() != null && !store.getStorId().matches("^[0-9A-Za-z]{4}$")) {
             errors.rejectValue("stor_id", "stor_id.invalid", "Store ID must be exactly 4 alphanumeric characters.");
         }
 

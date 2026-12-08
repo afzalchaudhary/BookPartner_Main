@@ -24,8 +24,8 @@ public class StoreEventHandler {
     @HandleBeforeCreate
     @HandleBeforeSave
     public void handleStoreBeforeSave(stores store) {
-        if (store.getStor_id() != null) {
-            store.setStor_id(store.getStor_id().trim());
+        if (store.getStorId() != null) {
+            store.setStorId(store.getStorId().trim());
         }
         if (store.getState() != null) {
             store.setState(store.getState().trim().toUpperCase());
@@ -35,8 +35,8 @@ public class StoreEventHandler {
     @HandleBeforeCreate
     @HandleBeforeSave
     public void handleDiscountBeforeSave(discounts discount) {
-        if (discount.getStore() != null && discount.getStore().getStor_id() != null) {
-            String storId = discount.getStore().getStor_id();
+        if (discount.getStore() != null && discount.getStore().getStorId() != null) {
+            String storId = discount.getStore().getStorId();
             stores existingStore = stroRepo.findById(storId)
                     .orElseThrow(() -> new StoreNotFoundException("Store not found with ID: " + storId));
             discount.setStore(existingStore);

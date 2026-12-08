@@ -1,12 +1,6 @@
 package com.cg.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import java.math.BigDecimal;
 
 @Entity
@@ -32,43 +26,18 @@ public class discounts {
 
     public discounts() {}
 
-    public String getDiscounttype() {
-        return discounttype;
-    }
+    public String getDiscounttype() { return discounttype; }
+    public void setDiscounttype(String discounttype) { this.discounttype = discounttype; }
 
-    public void setDiscounttype(String discounttype) {
-        this.discounttype = discounttype;
-    }
+    public stores getStore() { return store; }
+    public void setStore(stores store) { this.store = store; }
 
-    public stores getStore() {
-        return store;
-    }
+    public Integer getLowqty() { return lowqty; }
+    public void setLowqty(Integer lowqty) { this.lowqty = lowqty; }
 
-    public void setStore(stores store) {
-        this.store = store;
-    }
+    public Integer getHighqty() { return highqty; }
+    public void setHighqty(Integer highqty) { this.highqty = highqty; }
 
-    public Integer getLowqty() {
-        return lowqty;
-    }
-
-    public void setLowqty(Integer lowqty) {
-        this.lowqty = lowqty;
-    }
-
-    public Integer getHighqty() {
-        return highqty;
-    }
-
-    public void setHighqty(Integer highqty) {
-        this.highqty = highqty;
-    }
-
-    public BigDecimal getDiscount() {
-        return discount;
-    }
-
-    public void setDiscount(BigDecimal discount) {
-        this.discount = discount;
-    }
+    public BigDecimal getDiscount() { return discount; }
+    public void setDiscount(BigDecimal discount) { this.discount = discount; }
 }
