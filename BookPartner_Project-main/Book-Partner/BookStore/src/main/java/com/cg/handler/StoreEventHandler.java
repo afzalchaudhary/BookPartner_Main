@@ -1,8 +1,7 @@
 package com.cg.handler;
 
-import com.cg.entity.discounts;
 import com.cg.entity.stores;
-import com.cg.exception.StoreNotFoundException;
+import com.cg.exception.DuplicateResourceException;
 import com.cg.repository.StroRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.rest.core.annotation.HandleBeforeCreate;
@@ -22,24 +21,25 @@ public class StoreEventHandler {
     }
 
     @HandleBeforeCreate
-    @HandleBeforeSave
-    public void handleStoreBeforeSave(stores store) {
-        if (store.getStor_id() != null) {
-            store.setStor_id(store.getStor_id().trim());
-        }
-        if (store.getState() != null) {
-            store.setState(store.getState().trim().toUpperCase());
+    public void handleStoreBeforeCreate(stores store) {
+        normalizeStore(store);
+
+        if (store.getStorId() != null && stroRepo.existsById(store.getStorId())) {
+            throw new DuplicateResourceException("Store already exists with ID: " + store.getStorId());
         }
     }
 
-    @HandleBeforeCreate
     @HandleBeforeSave
-    public void handleDiscountBeforeSave(discounts discount) {
-        if (discount.getStore() != null && discount.getStore().getStor_id() != null) {
-            String storId = discount.getStore().getStor_id();
-            stores existingStore = stroRepo.findById(storId)
-                    .orElseThrow(() -> new StoreNotFoundException("Store not found with ID: " + storId));
-            discount.setStore(existingStore);
+    public void handleStoreBeforeSave(stores store) {
+        normalizeStore(store);
+    }
+
+    private void normalizeStore(stores store) {
+        if (store.getStorId() != null) {
+            store.setStorId(store.getStorId().trim());
+        }
+        if (store.getState() != null) {
+            store.setState(store.getState().trim().toUpperCase());
         }
     }
 }

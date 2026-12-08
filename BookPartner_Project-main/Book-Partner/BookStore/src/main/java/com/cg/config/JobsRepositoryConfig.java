@@ -20,75 +20,39 @@ public class JobsRepositoryConfig
             RepositoryRestConfiguration config,
             CorsRegistry cors) {
 
-        // Expose IDs in API responses
-        config.exposeIdsFor(Job.class, Employee.class);
-
-        // Register projections
-        config.getProjectionConfiguration()
-                .addProjection(JobProjection.class);
+        config.exposeIdsFor(
+                Job.class,
+                Employee.class
+        );
 
         config.getProjectionConfiguration()
+                .addProjection(JobProjection.class)
                 .addProjection(EmployeeProjection.class);
 
-        // Jobs API configuration
         config.getExposureConfiguration()
                 .forDomainType(Job.class)
-
-                // Prevent PUT from creating a new Job
-                .disablePutForCreation()
-
-                // Collection: Allow GET and POST
-                .withCollectionExposure((metadata, methods) ->
-                        methods.disable(
-                                HttpMethod.PUT,
-                                HttpMethod.PATCH,
-                                HttpMethod.DELETE
-                        ))
-
-                // Individual Job: Allow GET and PUT
                 .withItemExposure((metadata, methods) ->
-                        methods.disable(
-                                HttpMethod.POST,
-                                HttpMethod.PATCH,
-                                HttpMethod.DELETE
-                        ))
+                        methods.disable(HttpMethod.DELETE)
+                );
 
-                .withAssociationExposure((metadata, methods) ->
-                        methods.disable(
-                                HttpMethod.POST,
-                                HttpMethod.PUT,
-                                HttpMethod.PATCH,
-                                HttpMethod.DELETE
-                        ));
-
-        // Employees API configuration - Read Only
         config.getExposureConfiguration()
                 .forDomainType(Employee.class)
-
-                .disablePutForCreation()
-
                 .withCollectionExposure((metadata, methods) ->
-                        methods.disable(
-                                HttpMethod.POST,
-                                HttpMethod.PUT,
-                                HttpMethod.PATCH,
-                                HttpMethod.DELETE
-                        ))
-
+                        methods.disable(HttpMethod.POST)
+                )
                 .withItemExposure((metadata, methods) ->
                         methods.disable(
-                                HttpMethod.POST,
-                                HttpMethod.PUT,
-                                HttpMethod.PATCH,
-                                HttpMethod.DELETE
-                        ))
-
+                                HttpMethod.DELETE,
+                                HttpMethod.PUT
+                        )
+                )
                 .withAssociationExposure((metadata, methods) ->
                         methods.disable(
                                 HttpMethod.POST,
                                 HttpMethod.PUT,
                                 HttpMethod.PATCH,
                                 HttpMethod.DELETE
-                        ));
+                        )
+                );
     }
 }

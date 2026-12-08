@@ -1,10 +1,7 @@
 package com.cg.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import jakarta.persistence.*;
 import java.util.List;
 
 @Entity
@@ -13,13 +10,16 @@ public class stores {
 
     @Id
     @Column(name = "stor_id", length = 4, nullable = false)
-    private String stor_id;
+    @JsonProperty("stor_id")
+    private String storId;
 
     @Column(name = "stor_name", length = 40)
-    private String stor_name;
+    @JsonProperty("stor_name")
+    private String storName;
 
     @Column(name = "stor_address", length = 40)
-    private String stor_address;
+    @JsonProperty("stor_address")
+    private String storAddress;
 
     @Column(name = "city", length = 20)
     private String city;
@@ -35,14 +35,14 @@ public class stores {
 
     public stores() {}
 
-    public String getStor_id() { return stor_id; }
-    public void setStor_id(String stor_id) { this.stor_id = stor_id; }
+    public String getStorId() { return storId; }
+    public void setStorId(String storId) { this.storId = storId; }
 
-    public String getStor_name() { return stor_name; }
-    public void setStor_name(String stor_name) { this.stor_name = stor_name; }
+    public String getStorName() { return storName; }
+    public void setStorName(String storName) { this.storName = storName; }
 
-    public String getStor_address() { return stor_address; }
-    public void setStor_address(String stor_address) { this.stor_address = stor_address; }
+    public String getStorAddress() { return storAddress; }
+    public void setStorAddress(String storAddress) { this.storAddress = storAddress; }
 
     public String getCity() { return city; }
     public void setCity(String city) { this.city = city; }
