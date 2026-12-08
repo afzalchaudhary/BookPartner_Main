@@ -1,23 +1,36 @@
 package com.cg.entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import java.math.BigDecimal;
 
 @Entity
+@Table(name = "discounts")
 public class discounts {
+
     @Id
-    private int stor_id;
+    @Column(name = "discounttype", length = 40, nullable = false)
     private String discounttype;
-    private int lowqty;
-    private int highqty;
 
-    public int getStor_id() {
-        return stor_id;
-    }
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "stor_id", referencedColumnName = "stor_id")
+    private stores store;
 
-    public void setStor_id(int stor_id) {
-        this.stor_id = stor_id;
-    }
+    @Column(name = "lowqty")
+    private Integer lowqty;
+
+    @Column(name = "highqty")
+    private Integer highqty;
+
+    @Column(name = "discount", precision = 4, scale = 2, nullable = false)
+    private BigDecimal discount;
+
+    public discounts() {}
 
     public String getDiscounttype() {
         return discounttype;
@@ -27,29 +40,35 @@ public class discounts {
         this.discounttype = discounttype;
     }
 
-    public int getLowqty() {
+    public stores getStore() {
+        return store;
+    }
+
+    public void setStore(stores store) {
+        this.store = store;
+    }
+
+    public Integer getLowqty() {
         return lowqty;
     }
 
-    public void setLowqty(int lowqty) {
+    public void setLowqty(Integer lowqty) {
         this.lowqty = lowqty;
     }
 
-    public int getHighqty() {
+    public Integer getHighqty() {
         return highqty;
     }
 
-    public void setHighqty(int highqty) {
+    public void setHighqty(Integer highqty) {
         this.highqty = highqty;
     }
 
-    public float getDiscount() {
+    public BigDecimal getDiscount() {
         return discount;
     }
 
-    public void setDiscount(float discount) {
+    public void setDiscount(BigDecimal discount) {
         this.discount = discount;
     }
-
-    private float discount;
 }

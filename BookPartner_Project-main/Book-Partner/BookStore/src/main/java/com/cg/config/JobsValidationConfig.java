@@ -1,0 +1,32 @@
+package com.cg.config;
+
+import org.springframework.context.annotation.Configuration;
+import org.springframework.data.rest.core.event.ValidatingRepositoryEventListener;
+import org.springframework.data.rest.webmvc.config.RepositoryRestConfigurer;
+import org.springframework.validation.beanvalidation.LocalValidatorFactoryBean;
+
+@Configuration
+public class JobsValidationConfig
+        implements RepositoryRestConfigurer {
+
+    private final LocalValidatorFactoryBean validator;
+
+    public JobsValidationConfig(
+            LocalValidatorFactoryBean validator) {
+
+        this.validator = validator;
+    }
+
+    @Override
+    public void configureValidatingRepositoryEventListener(
+            ValidatingRepositoryEventListener listener) {
+
+        listener.addValidator(
+                "beforeCreate", validator
+        );
+
+        listener.addValidator(
+                "beforeSave", validator
+        );
+    }
+}
