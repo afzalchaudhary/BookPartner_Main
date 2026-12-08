@@ -19,7 +19,10 @@ public class PublisherRestConfig implements RepositoryRestConfigurer {
         config.getExposureConfiguration()
                 .forDomainType(Publisher.class)
                 .withItemExposure((metadata, httpMethods) ->
-                        httpMethods.disable(HttpMethod.PATCH)
+                        httpMethods.disable(
+                                HttpMethod.PATCH,
+                                HttpMethod.DELETE
+                        )
                 );
     }
 }
