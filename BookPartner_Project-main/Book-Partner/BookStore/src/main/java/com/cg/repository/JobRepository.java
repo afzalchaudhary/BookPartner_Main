@@ -19,4 +19,16 @@ public interface JobRepository extends
     List<Job> findByJobDescContainingIgnoreCase(
             @Param("jobDesc") String jobDesc
     );
+
+    List<Job> findByJobDescIgnoreCase(
+            @Param("jobDesc") String jobDesc
+    );
+
+    List<Job> findByMinLvlLessThanEqual(
+            @Param("minLvl") Integer minLvl
+    );
+
+    List<Job> findByMaxLvlGreaterThanEqual(
+            @Param("maxLvl") Integer maxLvl
+    );
 }
