@@ -1,8 +1,8 @@
 package com.cg.repository;
 
 import com.cg.entity.discounts;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.data.rest.core.annotation.RepositoryRestResource;
 
@@ -14,11 +14,14 @@ import java.util.List;
 )
 public interface discountRepo extends JpaRepository<discounts, String> {
 
-    @Query("SELECT d FROM discounts d JOIN FETCH d.store s WHERE s.stor_id = :storId")
-    List<discounts> findByStoreId(@Param("storId") String storId);
+    // Derived join query for store-specific discounts
+    @EntityGraph(attributePaths = {"store"})
+    List<discounts> findByStore_StorId(@Param("storId") String storId);
 
+    // Derived query for global discounts (stor_id IS NULL)
     List<discounts> findByStoreIsNull();
 
-    @Query("SELECT d FROM discounts d LEFT JOIN FETCH d.store s WHERE s.stor_id = :storId OR d.store IS NULL")
-    List<discounts> findAllApplicableDiscountsForStore(@Param("storId") String storId);
+    // Derived join query for both store-specific and global discounts
+    @EntityGraph(attributePaths = {"store"})
+    List<discounts> findByStore_StorIdOrStoreIsNull(@Param("storId") String storId);
 }
