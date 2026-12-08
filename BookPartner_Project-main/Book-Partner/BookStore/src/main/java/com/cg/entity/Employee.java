@@ -1,13 +1,7 @@
 package com.cg.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
-import jakarta.persistence.Id;
-import jakarta.persistence.Column;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.FetchType;
-
+import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 import java.time.LocalDateTime;
 
 @Entity
@@ -15,22 +9,36 @@ import java.time.LocalDateTime;
 public class Employee {
 
     @Id
-    @Column(name = "emp_id", nullable = false, length = 10)
+    @Column(name = "emp_id", length = 10)
     private String empId;
 
+    @NotBlank
+    @Size(max = 20)
     @Column(name = "fname", nullable = false, length = 20)
     private String fname;
 
     @Column(name = "minit", length = 1)
     private String minit;
 
+    @NotBlank
+    @Size(max = 30)
     @Column(name = "lname", nullable = false, length = 30)
     private String lname;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "job_id", nullable = false)
+    @NotNull
+    @Column(name = "job_id", nullable = false)
+    private Short jobId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(
+            name = "job_id",
+            insertable = false,
+            updatable = false
+    )
     private Job job;
 
+    @Min(10)
+    @Max(250)
     @Column(name = "job_lvl")
     private Integer jobLvl;
 
@@ -40,26 +48,8 @@ public class Employee {
     @Column(name = "hire_date", nullable = false)
     private LocalDateTime hireDate;
 
-    // Default constructor
     public Employee() {
     }
-
-    // Parameterized constructor
-    public Employee(String empId, String fname, String minit,
-                    String lname, Job job, Integer jobLvl,
-                    String pubId, LocalDateTime hireDate) {
-
-        this.empId = empId;
-        this.fname = fname;
-        this.minit = minit;
-        this.lname = lname;
-        this.job = job;
-        this.jobLvl = jobLvl;
-        this.pubId = pubId;
-        this.hireDate = hireDate;
-    }
-
-    // Getters and Setters
 
     public String getEmpId() {
         return empId;
@@ -93,12 +83,16 @@ public class Employee {
         this.lname = lname;
     }
 
-    public Job getJob() {
-        return job;
+    public Short getJobId() {
+        return jobId;
     }
 
-    public void setJob(Job job) {
-        this.job = job;
+    public void setJobId(Short jobId) {
+        this.jobId = jobId;
+    }
+
+    public Job getJob() {
+        return job;
     }
 
     public Integer getJobLvl() {

@@ -1,11 +1,7 @@
 package com.cg.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
-import jakarta.persistence.Id;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Column;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 
 @Entity
 @Table(name = "jobs")
@@ -16,12 +12,18 @@ public class Job {
     @Column(name = "job_id")
     private Short jobId;
 
+    @NotBlank(message = "Job description is required")
+    @Size(max = 50, message = "Job description cannot exceed 50 characters")
     @Column(name = "job_desc", nullable = false, length = 50)
     private String jobDesc;
 
+    @NotNull(message = "Minimum level is required")
+    @Min(value = 10, message = "Minimum level must be at least 10")
     @Column(name = "min_lvl", nullable = false)
     private Integer minLvl;
 
+    @NotNull(message = "Maximum level is required")
+    @Max(value = 250, message = "Maximum level cannot exceed 250")
     @Column(name = "max_lvl", nullable = false)
     private Integer maxLvl;
 
@@ -36,7 +38,8 @@ public class Job {
         this.maxLvl = maxLvl;
     }
 
-    // Getter and Setter for jobId
+    // Getters and Setters
+
     public Short getJobId() {
         return jobId;
     }
@@ -45,7 +48,6 @@ public class Job {
         this.jobId = jobId;
     }
 
-    // Getter and Setter for jobDesc
     public String getJobDesc() {
         return jobDesc;
     }
@@ -54,7 +56,6 @@ public class Job {
         this.jobDesc = jobDesc;
     }
 
-    // Getter and Setter for minLvl
     public Integer getMinLvl() {
         return minLvl;
     }
@@ -63,7 +64,6 @@ public class Job {
         this.minLvl = minLvl;
     }
 
-    // Getter and Setter for maxLvl
     public Integer getMaxLvl() {
         return maxLvl;
     }
