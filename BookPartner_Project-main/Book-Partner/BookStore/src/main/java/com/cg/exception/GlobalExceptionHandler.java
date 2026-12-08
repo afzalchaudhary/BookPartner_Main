@@ -10,7 +10,8 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.NoHandlerFoundException;
-
+// Imports exceptions carrying an explicit HTTP status
+import org.springframework.web.server.ResponseStatusException;
 import com.fasterxml.jackson.core.JsonParseException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
@@ -123,14 +124,7 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);   // 400
     }
 
-    // -------------------------------------------------------
-    // 401 UNAUTHORIZED — Custom exception for auth issues
-    // -------------------------------------------------------
-    @ExceptionHandler(UnauthorizedException.class)
-    public ResponseEntity<Map<String, Object>> handleUnauthorized(UnauthorizedException ex) {
-        Map<String, Object> body = buildErrorResponse(401, "Unauthorized", ex.getMessage());
-        return new ResponseEntity<>(body, HttpStatus.UNAUTHORIZED);   // 401
-    }
+
 
     // -------------------------------------------------------
     // 404 NOT FOUND — Resource doesn't exist
@@ -253,49 +247,83 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(body, HttpStatus.CONFLICT);   // 409
     }
 
-    @ExceptionHandler(DataIntegrityViolationException.class)
-    public ResponseEntity<Map<String, Object>> handleDBException(DataIntegrityViolationException ex) {
-        String message = "Invalid input: violates database constraints";
-        HttpStatus status = HttpStatus.BAD_REQUEST;
-        String errorType = "Bad Request";
+    // Handles database constraint violations
+@ExceptionHandler(DataIntegrityViolationException.class)
+public ResponseEntity<Map<String, Object>> handleDBException(
+        DataIntegrityViolationException ex) {
 
-        // Check the cause to determine the type of constraint violation
-        Throwable cause = ex.getCause();
-        if (cause != null) {
-            String causeMsg = cause.getMessage();
-            if (causeMsg != null) {
-                causeMsg = causeMsg.toLowerCase();
+    // Sets the default error message
+    String message = "Invalid input: violates database constraints";
 
-                // Check for duplicate key violation
-                if (causeMsg.contains("duplicate") || causeMsg.contains("unique")) {
-                    message = "Duplicate record: This value already exists in the database";
-                    errorType = "Duplicate Record";
-                }
-                // Check for foreign key constraint violation
-                else if (causeMsg.contains("foreign key") || causeMsg.contains("fk_") || causeMsg.contains("constraint")) {
-                    message = "Invalid foreign key: Referenced record does not exist";
-                    errorType = "Foreign Key Violation";
-                }
-                // Check for null constraint violation
-                else if (causeMsg.contains("not null") || causeMsg.contains("cannot be null")) {
-                    message = "Required field is missing or null";
-                    errorType = "Null Constraint Violation";
-                }
-                // Check for validation constraint violations
-                else if (causeMsg.contains("validation") || causeMsg.contains("invalid")) {
-                    message = "One or more fields contain invalid data";
-                    errorType = "Validation Error";
-                }
-            }
+    // Sets the default HTTP status
+    HttpStatus status = HttpStatus.BAD_REQUEST;
 
-            // Print the actual cause for debugging
-            ex.printStackTrace();
+    // Sets the default error type
+    String errorType = "Bad Request";
+
+    // Retrieves the most specific database exception
+    Throwable cause = ex.getMostSpecificCause();
+
+    // Retrieves the database error message
+    String causeMsg = cause.getMessage();
+
+    // Checks whether an error message exists
+    if (causeMsg != null) {
+
+        // Converts the message to lowercase
+        causeMsg = causeMsg.toLowerCase(java.util.Locale.ROOT);
+
+        // Checks for duplicate records
+        if (causeMsg.contains("duplicate")
+                || causeMsg.contains("unique constraint")) {
+
+            // Sets the duplicate record message
+            message = "Duplicate record: This value already exists";
+
+            // Sets the correct HTTP status
+            status = HttpStatus.CONFLICT;
+
+            // Sets the error type
+            errorType = "Conflict";
+
+        // Checks for missing mandatory values
+        } else if (causeMsg.contains("not null")
+                || causeMsg.contains("cannot be null")) {
+
+            // Sets the null constraint message
+            message = "Required field is missing or null";
+
+            // Sets the error type
+            errorType = "Null Constraint Violation";
+
+        // Checks for foreign key violations
+        } else if (causeMsg.contains("foreign key")) {
+
+            // Sets the foreign key error message
+            message = "Invalid foreign key reference";
+
+            // Sets the error type
+            errorType = "Foreign Key Violation";
+
+        // Checks for invalid field values
+        } else if (causeMsg.contains("validation")
+                || causeMsg.contains("invalid")) {
+
+            // Sets the validation message
+            message = "One or more fields contain invalid data";
+
+            // Sets the error type
+            errorType = "Validation Error";
         }
-
-        Map<String, Object> body = buildErrorResponse(400, errorType, message);
-        return new ResponseEntity<>(body, status);
     }
 
+    // Creates a response with the correct status code
+    Map<String, Object> body = buildErrorResponse(
+            status.value(), errorType, message);
+
+    // Returns the appropriate HTTP response
+    return new ResponseEntity<>(body, status);
+}
     // -------------------------------------------------------
     // 404 NOT FOUND — Title not found by ID
     // -------------------------------------------------------
@@ -409,5 +437,36 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
     }
 
+// Handles invalid job ranges
+@ExceptionHandler(InvalidJobRangeException.class)
+public ResponseEntity<Map<String, Object>> handleInvalidJobRange(
+        InvalidJobRangeException ex) {
 
+    // Creates the error response
+    Map<String, Object> body = buildErrorResponse(
+            400, "Bad Request", ex.getMessage());
+
+    // Returns HTTP 400
+    return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
+}
+
+// Preserves the HTTP status specified by the application
+@ExceptionHandler(ResponseStatusException.class)
+public ResponseEntity<Map<String, Object>> handleResponseStatus(
+        ResponseStatusException ex) {
+
+    // Retrieves the original HTTP status
+    int status = ex.getStatusCode().value();
+
+    // Retrieves the original error description
+    String message = ex.getReason();
+
+    // Creates the error response
+    Map<String, Object> body = buildErrorResponse(
+            status, "Request Failed", message);
+
+    // Returns the original HTTP status and headers
+    return new ResponseEntity<>(
+            body, ex.getHeaders(), ex.getStatusCode());
+}
 }

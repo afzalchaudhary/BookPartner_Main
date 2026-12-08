@@ -33,21 +33,24 @@ public class StoreRestConfig implements RepositoryRestConfigurer {
                 .addProjection(StoreProjection.class)
                 .addProjection(StoreDiscountProjection.class);
 
-        // Restrict DELETE and PATCH on stores
+        // Restrict DELETE, PATCH, and PUT-for-creation on stores
         config.getExposureConfiguration()
                 .forDomainType(stores.class)
                 .withItemExposure((metadata, httpMethods) ->
                         httpMethods.disable(HttpMethod.DELETE, HttpMethod.PATCH))
                 .withCollectionExposure((metadata, httpMethods) ->
-                        httpMethods.disable(HttpMethod.DELETE, HttpMethod.PATCH));
+                        httpMethods.disable(HttpMethod.DELETE, HttpMethod.PATCH))
+                .disablePutForCreation();
 
-        // Restrict DELETE and PATCH on discounts
+        // Keep discounts completely read-only (item, collection, and association endpoints)
         config.getExposureConfiguration()
                 .forDomainType(discounts.class)
                 .withItemExposure((metadata, httpMethods) ->
-                        httpMethods.disable(HttpMethod.DELETE, HttpMethod.PATCH))
+                        httpMethods.disable(HttpMethod.POST, HttpMethod.PUT, HttpMethod.PATCH, HttpMethod.DELETE))
                 .withCollectionExposure((metadata, httpMethods) ->
-                        httpMethods.disable(HttpMethod.DELETE, HttpMethod.PATCH));
+                        httpMethods.disable(HttpMethod.POST, HttpMethod.PUT, HttpMethod.PATCH, HttpMethod.DELETE))
+                .withAssociationExposure((metadata, httpMethods) ->
+                        httpMethods.disable(HttpMethod.POST, HttpMethod.PUT, HttpMethod.PATCH, HttpMethod.DELETE));
     }
 
     @Override

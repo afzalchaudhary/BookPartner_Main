@@ -18,19 +18,21 @@ public class StoreValidator implements Validator {
     public void validate(Object target, Errors errors) {
         stores store = (stores) target;
 
-        ValidationUtils.rejectIfEmptyOrWhitespace(errors, "stor_id", "stor_id.empty", "Store ID is required.");
-        if (store.getStorId() != null && !store.getStorId().matches("^[0-9A-Za-z]{4}$")) {
-            errors.rejectValue("stor_id", "stor_id.invalid", "Store ID must be exactly 4 alphanumeric characters.");
+        ValidationUtils.rejectIfEmptyOrWhitespace(errors, "storId", "storId.empty", "Store ID is required");
+        ValidationUtils.rejectIfEmptyOrWhitespace(errors, "storName", "storName.empty", "Store name is required");
+
+        if (store.getStorId() != null && !store.getStorId().trim().matches("[A-Za-z0-9]{4}")) {
+            errors.rejectValue("storId", "storId.invalid", "Store ID must contain exactly 4 alphanumeric characters");
         }
 
-        ValidationUtils.rejectIfEmptyOrWhitespace(errors, "stor_name", "stor_name.empty", "Store name is required.");
-
-        if (store.getState() != null && !store.getState().isBlank() && !store.getState().matches("^[A-Za-z]{2}$")) {
-            errors.rejectValue("state", "state.invalid", "State must be a 2-letter code (e.g., CA, WA, OR).");
+        if (store.getState() != null && !store.getState().isBlank()
+                && !store.getState().trim().matches("[A-Za-z]{2}")) {
+            errors.rejectValue("state", "state.invalid", "State must contain exactly 2 alphabetic characters");
         }
 
-        if (store.getZip() != null && !store.getZip().isBlank() && !store.getZip().matches("^[0-9]{5}$")) {
-            errors.rejectValue("zip", "zip.invalid", "Zip code must be 5 digits.");
+        if (store.getZip() != null && !store.getZip().isBlank()
+                && !store.getZip().trim().matches("\\d{5}")) {
+            errors.rejectValue("zip", "zip.invalid", "ZIP code must be 5 digits");
         }
     }
 }

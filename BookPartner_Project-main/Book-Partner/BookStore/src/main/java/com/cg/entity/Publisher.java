@@ -1,40 +1,41 @@
+
 package com.cg.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "publishers")
 public class Publisher {
+
     @Id
     @NotBlank(message = "Publisher ID is required")
-    @Size(max = 4, message = "Publisher ID must be at most 4 characters")
-    @Column(name = "pub_id")
+    @Size(min = 4, max = 4, message = "Publisher ID must be exactly 4 characters")
+    @Pattern(regexp = "\\d{4}", message = "Publisher ID must contain 4 digits")
+    @Column(name = "pub_id", nullable = false, length = 4)
     private String pubId;
 
     @NotBlank(message = "Publisher name is required")
     @Size(max = 40, message = "Publisher name must be at most 40 characters")
-    @Column(name = "pub_name")
+    @Column(name = "pub_name", length = 40)
     private String pubName;
 
     @Size(max = 20, message = "City must be at most 20 characters")
-    @Column(name = "city")
+    @Column(name = "city", length = 20)
     private String city;
 
-    @Size(max = 2, message = "State must be 2 characters")
-    @Column(name = "state")
+    @Size(min = 2, max = 2, message = "State must be exactly 2 characters")
+    @Column(name = "state", length = 2)
     private String state;
 
     @Size(max = 30, message = "Country must be at most 30 characters")
     @Column(name = "country", length = 30)
     private String country;
-
-    // ── Getters & Setters ─────────────────────────────
-
 
     public String getPubId() {
         return pubId;
@@ -74,15 +75,5 @@ public class Publisher {
 
     public void setCountry(String country) {
         this.country = country;
-    }
-    @Override
-    public String toString() {
-        return "Publisher{" +
-                "pubId='" + pubId + '\'' +
-                ", pubName='" + pubName + '\'' +
-                ", city='" + city + '\'' +
-                ", state='" + state + '\'' +
-                ", country='" + country + '\'' +
-                '}';
     }
 }

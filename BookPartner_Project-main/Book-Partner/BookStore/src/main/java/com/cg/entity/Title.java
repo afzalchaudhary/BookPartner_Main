@@ -7,6 +7,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -17,7 +18,7 @@ import jakarta.validation.constraints.Size;
  * Owned by: Pranali
  *
  * Relationships:
- *   - One title has many RoySched rows (mapped on RoySched side)
+ * - One title has many RoySched rows (mapped on RoySched side)
  */
 @Entity
 @Table(name = "titles")
@@ -56,6 +57,7 @@ public class Title {
 
     @Column(name = "royalty")
     @Min(value = 0, message = "Royalty cannot be negative")
+    @Max(value = 100, message = "Royalty percentage cannot exceed 100")
     private Integer royalty;
 
     @Column(name = "ytd_sales")
@@ -69,6 +71,8 @@ public class Title {
     @NotNull(message = "Publication date is required")
     @Column(name = "pubdate")
     private LocalDateTime pubdate;
+
+    // TODO: Add pubId mapping once Aiven column type/length and DTO/projection expectations are confirmed.
 
     // ── Getters ──────────────────────────────────────────────────
 
