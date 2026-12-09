@@ -38,6 +38,6 @@ public interface EmployeeRepository
     // Works on the plain pubId String column (temporary until Kartik merges)
     List<Employee> findByPubId(@Param("pubId") String pubId);
 
-    // GET /api/employees/search/findByJobId?jobId=5
-    List<Employee> findByJobId(@Param("jobId") Short jobId);
+    // GET /api/employees/search/findByJob_JobId?jobId=10
+    List<Employee> findByJob_JobId(@Param("jobId") Short jobId);
 }
