@@ -1,6 +1,5 @@
 package com.cg.repository;
 
-
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.repository.PagingAndSortingRepository;
 import org.springframework.data.repository.query.Param;
@@ -11,18 +10,17 @@ import com.cg.entity.Employee;
 import java.util.List;
 
 /*
- * Spring Data REST will auto-expose these endpoints:
+- Spring Data REST will auto-expose these endpoints:
  *
- *   GET  /api/employees                                           → paginated list
- *   GET  /api/employees/{emp_id}                                  → single employee
- *   POST /api/employees                                           → create employee
- *   PUT  /api/employees/{emp_id}                                  → update employee
+-   GET  /api/employees                                           → paginated list
+-   GET  /api/employees/{emp_id}                                  → single employee
+-   POST /api/employees                                           → create employee
+-   PUT  /api/employees/{emp_id}                                  → update employee
  *
- *   GET  /api/employees/search/findByLname?lname=Chang            → search by last name
- *   GET  /api/employees/search/findByPubId?pubId=0877             → employees at a publisher
- *   GET  /api/employees/search/findByJobId?jobId=10               → employees in particular job
+-   GET  /api/employees/search/findByLname?lname=Chang            → search by last name
+-   GET  /api/employees/search/findByPubId?pubId=0877             → employees at a publisher
+-   GET  /api/employees/search/findByJobId?jobId=10               → employees in particular job
  *
-
  */
 
 @RepositoryRestResource(collectionResourceRel = "employees", path = "employees")
@@ -31,13 +29,16 @@ public interface EmployeeRepository
         CrudRepository<Employee, String> {
 
     // GET /api/employees/search/findByLname?lname=Chang
-    // Derived query — no @Query needed — Spring Data builds it automatically
     List<Employee> findByLname(@Param("lname") String lname);
 
     // GET /api/employees/search/findByPubId?pubId=0877
-    // Works on the plain pubId String column (temporary until Kartik merges)
     List<Employee> findByPubId(@Param("pubId") String pubId);
 
     // GET /api/employees/search/findByJob_JobId?jobId=10
     List<Employee> findByJob_JobId(@Param("jobId") Short jobId);
+
+    // Used by JobEventHandler to validate min/max job levels before updating a Job
+    boolean existsByJobIdAndJobLvlLessThan(Short jobId, Integer jobLvl);
+
+    boolean existsByJobIdAndJobLvlGreaterThan(Short jobId, Integer jobLvl);
 }

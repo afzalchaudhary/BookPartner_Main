@@ -1,13 +1,12 @@
 package com.cg.handler;
 
+import com.cg.entity.Publisher;
+import com.cg.exception.InvalidPublisherIdException;
 import com.cg.exception.PublisherCreationNotAllowedException;
+import com.cg.repository.PublisherRepository;
 import org.springframework.data.rest.core.annotation.HandleBeforeCreate;
 import org.springframework.data.rest.core.annotation.RepositoryEventHandler;
 import org.springframework.stereotype.Component;
-
-import com.cg.entity.Publisher;
-import com.cg.exception.InvalidPublisherIdException;
-import com.cg.repository.PublisherRepository;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
@@ -25,23 +24,20 @@ public class PublisherEventHandler {
     public void validatePublisher(Publisher publisher) {
 
         ServletRequestAttributes attributes =
-                (ServletRequestAttributes)
-                        RequestContextHolder.getRequestAttributes();
+                (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
 
         if (attributes != null &&
-                "PUT".equalsIgnoreCase(
-                        attributes.getRequest().getMethod())) {
-
+                "PUT".equalsIgnoreCase(attributes.getRequest().getMethod())) {
             throw new PublisherCreationNotAllowedException(
                     "PUT cannot create a new Publisher. Use POST instead."
             );
         }
 
-        if (publisherRepository.existsById(publisher.getPubId())) {
+        if (publisher.getPubId() != null &&
+                publisherRepository.existsById(publisher.getPubId())) {
             throw new InvalidPublisherIdException(
                     "Publisher ID already exists: " + publisher.getPubId()
             );
         }
     }
-
 }
